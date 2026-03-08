@@ -1,0 +1,17 @@
+{
+  "name": "Recomeço+",
+  "short_name": "Recomeço+",
+  "description": "App web de apoio para parar o consumo de pornografia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080d1f",
+  "theme_color": "#0f7cf8",
+  "icons": [
+    {
+      "src": "assets/logo-recomeco.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

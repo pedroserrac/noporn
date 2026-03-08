@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Logo Recomeço+">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0F7CF8"/>
+      <stop offset="100%" stop-color="#43D39E"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#08112A"/>
+  <path d="M62 154c0-33 27-60 60-60h64v32h-64c-15 0-28 13-28 28s13 28 28 28h58v32h-58c-33 0-60-27-60-60Z" fill="url(#g1)"/>
+  <path d="M154 46h20v20h20v18h-20v20h-20V84h-20V66h20z" fill="#9FD0FF"/>
+</svg>
