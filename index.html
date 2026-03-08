@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recomeço+ | foco e recuperação</title>
+    <meta name="theme-color" content="#0f7cf8" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/logo-recomeco.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero card glass">
+        <div class="brand-row">
+          <img src="assets/logo-recomeco.svg" alt="Logo Recomeço+" class="brand-logo" />
+          <div>
+            <p class="badge">Versão web • Privada • Sem backend</p>
+            <h1>Recomeço<span>+</span></h1>
+          </div>
+        </div>
+        <p>
+          Suporte diário para quem quer parar o consumo de pornografia com rotina,
+          prevenção de recaídas e bloqueio orientado por consentimento.
+        </p>
+      </header>
+
+      <nav class="tab-nav card" aria-label="Navegação principal">
+        <button class="tab-btn active" data-tab="journeyTab" type="button">Jornada</button>
+        <button class="tab-btn" data-tab="libraryTab" type="button">Biblioteca científica (ao vivo)</button>
+      </nav>
+
+      <section id="journeyTab" class="tab-panel active" aria-live="polite">
+        <section class="card streak-card">
+          <h2>Seu progresso</h2>
+          <p class="streak-number"><span id="streakDays">0</span> dias</p>
+          <p id="streakMessage">Comece hoje. Um dia por vez.</p>
+          <div class="stats-grid">
+            <article><strong id="urgeCount">0</strong><span>vontades registradas</span></article>
+            <article><strong id="triggerCount">0</strong><span>gatilhos mapeados</span></article>
+            <article><strong id="habitPercent">0%</strong><span>hábitos de hoje</span></article>
+          </div>
+          <div class="button-row">
+            <button id="checkinBtn">✅ Completei o dia limpo</button>
+            <button id="relapseBtn" class="danger">⚠️ Tive recaída</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Plano de urgência (90s)</h2>
+          <ol>
+            <li>Respire 10 ciclos com expiração lenta.</li>
+            <li>Afaste-se do gatilho (mude de ambiente).</li>
+            <li>Fale com alguém de confiança.</li>
+          </ol>
+          <div class="button-row">
+            <button id="urgeBtn" class="secondary">Registrar vontade agora</button>
+            <button id="focusBtn" class="ghost">Iniciar foco 3 min</button>
+          </div>
+          <p id="focusTimer" class="hint"></p>
+        </section>
+
+        <section class="card protection">
+          <h2>Centro de proteção (bloqueio)</h2>
+          <p>
+            Para respeitar sua autonomia, o bloqueio só é ativado com seu consentimento.
+          </p>
+
+          <label class="consent">
+            <input type="checkbox" id="consentToggle" />
+            <span>
+              Eu autorizo o Recomeço+ a salvar minha lista de bloqueio e me guiar na
+              ativação do bloqueio no celular, navegador e outros dispositivos.
+            </span>
+          </label>
+
+          <div class="input-row">
+            <input id="siteInput" type="text" placeholder="Adicionar site (ex: exemplo.com)" maxlength="120" />
+            <button id="addSiteBtn" type="button">Adicionar</button>
+          </div>
+
+          <ul id="siteList"></ul>
+
+          <div class="button-row">
+            <button id="copyListBtn" class="secondary" type="button">Copiar lista de bloqueio</button>
+            <button id="downloadListBtn" class="ghost" type="button">Baixar blocklist (.txt)</button>
+            <button id="notifyBtn" class="ghost" type="button">Permitir notificações</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Seus gatilhos</h2>
+          <form id="triggerForm">
+            <label for="triggerInput">O que te gatilhou hoje?</label>
+            <div class="input-row">
+              <input id="triggerInput" type="text" maxlength="120" placeholder="Ex: solidão à noite" required />
+              <button type="submit">Adicionar</button>
+            </div>
+          </form>
+          <ul id="triggerList"></ul>
+        </section>
+
+        <section class="card">
+          <h2>Hábitos substitutos</h2>
+          <div class="habit-list" id="habitList"></div>
+        </section>
+
+        <section class="card">
+          <h2>Diário rápido</h2>
+          <label for="journal">Como você está se sentindo hoje?</label>
+          <textarea id="journal" rows="4" maxlength="400" placeholder="Escreva em poucas linhas..."></textarea>
+          <p class="hint">Salvamento automático no seu navegador.</p>
+        </section>
+
+      </section>
+
+      <section id="libraryTab" class="tab-panel" aria-live="polite">
+        <section class="card">
+          <h2>Biblioteca científica audiovisual (atualização contínua)</h2>
+          <p>
+            A lista é atualizada automaticamente a cada abertura da aba usando fontes abertas de vídeo e pesquisa.
+          </p>
+          <div class="button-row">
+            <button id="refreshLibraryBtn" class="secondary" type="button">Atualizar agora</button>
+            <span id="libraryStatus" class="hint"></span>
+          </div>
+          <div id="resourceList" class="resource-list"></div>
+        </section>
+      </section>
+
+    </main>
+
+    <template id="habitTemplate">
+      <label class="habit-item">
+        <input type="checkbox" />
+        <span></span>
+      </label>
+    </template>
+
+    <template id="resourceTemplate">
+      <article class="resource-item">
+        <header>
+          <h3 class="resource-title"></h3>
+          <span class="license-pill"></span>
+        </header>
+        <p class="resource-meta"></p>
+        <p class="resource-desc"></p>
+        <a class="resource-link" target="_blank" rel="noopener noreferrer">Abrir conteúdo</a>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
